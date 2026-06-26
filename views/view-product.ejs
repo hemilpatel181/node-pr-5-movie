@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Movies</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand">Movie Management</div>
+            <a href="/add-movie" class="btn btn-primary">+ Add Movie</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="page-header">
+            <h1 class="page-title">Movie List <span><%= movies.length %> movies</span></h1>
+        </div>
+
+        <% if(movies.length === 0){ %>
+            <div class="empty-state">
+                <h2>No Movies Yet</h2>
+                <p>Add your first movie to get started.</p>
+            </div>
+        <% } else { %>
+
+            <div class="products">
+                <% movies.forEach(movie => { %>
+                    <div class="card">
+                        <img src="/uploads/<%= movie.image %>" alt="<%= movie.movieName %>">
+                        <div class="card-body">
+                            <h3><%= movie.movieName %></h3>
+                            <p class="description">Genre: <%= movie.genre %></p>
+                            <p class="price">⭐ <%= movie.rating %>/10</p>
+                            <div class="qty"><%= movie.genre %></div>
+                            <div class="actions">
+                                <a href="/edit-movie/<%= movie._id %>" class="btn edit">Edit</a>
+                                <a href="/delete-movie/<%= movie._id %>" class="btn delete" onclick="return confirm('Delete this movie?')">Delete</a>
+                                <a href="/movie-detail/<%= movie._id %>" class="btn">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+
+        <% } %>
+
+    </main>
+
+</body>
+</html>

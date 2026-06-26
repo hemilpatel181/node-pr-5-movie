@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= movie.movieName %> — Movie Detail</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand">Movie Management</div>
+            <a href="/view-movies" class="btn btn-secondary">Back to Movies</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-card">
+            <div class="detail-layout">
+                <img src="/uploads/<%= movie.image %>" alt="<%= movie.movieName %>">
+                <div class="detail-info">
+                    <h2><%= movie.movieName %></h2>
+                    <div class="price-tag">⭐ <%= movie.rating %>/10</div>
+                    <span class="badge badge-stock"><%= movie.genre %></span>
+                    <hr>
+                    <p class="lead">This movie is listed in the <%= movie.genre %> genre with a <%= movie.rating %>/10 rating.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
